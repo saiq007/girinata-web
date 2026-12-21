@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIRINATA - Catatan Keuangan Warung, Kasir & Produk Digital</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        :root {
+            --primary: #065f32;
+            --primary-dark: #044322;
+            --primary-light: #e6f4ea;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --text: #334155;
+            --light: #f8fafc;
+            --white: #ffffff;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        /* NAVBAR */
+        nav {
+            background-color: var(--white);
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* HERO PROMO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 4.5rem 5% 5rem;
+            text-align: center;
+        }
+        .hero-logo {
+            width: 82px;
+            height: 82px;
+            border-radius: 20px;
+            margin: 0 auto 1.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255,255,255,0.25);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            max-width: 760px;
+            margin: 0 auto 1rem;
+            line-height: 1.25;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            max-width: 630px;
+            margin: 0 auto 2rem;
+            opacity: 0.92;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 0.85rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+            transition: transform 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.75);
+            color: var(--white);
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* FITUR UNGGULAN */
+        .section-promo {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-title h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        .grid-fitur {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        .card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+        }
+
+        /* GALERI SCREENSHOT APK */
+        .gallery-section {
+            background-color: var(--white);
+            padding: 4rem 5%;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .gallery-grid {
+            max-width: 850px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            justify-items: center;
+        }
+        .ss-card {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 18px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+            max-width: 320px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+        .ss-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+        .ss-card p {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        .ss-card span {
+            font-size: 0.83rem;
+            color: #64748b;
+        }
+
+        /* KEUNGGULAN BANNER */
+        .highlight-box {
+            background: var(--primary-light);
+            border-radius: 16px;
+            padding: 2.2rem;
+            margin-top: 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            border-left: 6px solid var(--primary);
+        }
+
+        /* LEGAL & PLAY STORE REQUIREMENTS */
+        .legal-wrapper {
+            background-color: #eef2f6;
+            padding: 3.5rem 5%;
+        }
+        .legal-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .legal-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .legal-card h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.5rem;
+        }
+        .legal-card h3 {
+            font-size: 1.05rem;
+            color: var(--dark);
+            margin: 1rem 0 0.4rem;
+        }
+        .legal-card ul, .legal-card ol {
+            margin-left: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+        .contact-grid {
+            background: #f8fafc;
+            padding: 1.4rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-top: 0.8rem;
+        }
+        .contact-grid p {
+            margin-bottom: 0.6rem;
+        }
+        .contact-grid p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.88rem;
+        }
+        footer strong {
+            color: var(--white);
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.7rem; }
+            nav { flex-direction: column; gap: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <nav>
+        <a href="#" class="brand">
+            <img src="logo.png" alt="Logo GIRINATA">
+            <span class="logo-text">GIRINATA</span>
+        </a>
+        <div class="nav-links">
+            <a href="#fitur">Fitur</a>
+            <a href="#tampilan">Tampilan</a>
+            <a href="#privasi">Kebijakan Privasi</a>
+            <a href="#hapus-akun">Hapus Akun</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- BAGIAN PROMOSI UTAMA (HERO) -->
+    <section class="hero">
+        <img src="logo.png" alt="Ikon Aplikasi GIRINATA" class="hero-logo">
+        <div class="badge">Catatan Keuangan Warung & Solusi UMKM</div>
+        <h1>Kelola Kasir Warung, Terima Pembayaran QR, dan Jual Produk Digital</h1>
+        <p>Semua kebutuhan warung dan toko kelontong dalam satu aplikasi. Catat stok, pantau hutang pelanggan, terima QRIS, hingga jual pulsa & token PLN dengan mudah.</p>
+        <div class="btn-group">
+            <a href="#kontak" class="btn-primary">Segera Hadir di Google Play</a>
+            <a href="#tampilan" class="btn-outline">Lihat Tampilan Aplikasi</a>
+        </div>
+    </section>
+
+    <!-- FITUR PROMOSI -->
+    <section id="fitur" class="section-promo">
+        <div class="section-title">
+            <h2>Semua Kebutuhan Warung dalam Satu Aplikasi</h2>
+            <p>Dirancang praktis agar mudah digunakan oleh pemilik warung maupun karyawan jaga.</p>
+        </div>
+
+        <div class="grid-fitur">
+            <div class="card">
+<div class="card-icon">&#127978;</div>
+                <h3>Menu Kasir, Stok &amp; Catatan Hutang</h3>
+                <p>Kelola penjualan harian, cek stok barang, catat hutang pelanggan, serta pantau laporan keuangan warung secara otomatis dan rapi.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128242;</div>
+                <h3>Terima Pembayaran QR &amp; Scan Barcode</h3>
+                                <p>Terima pembayaran nontunai lebih cepat dan mulai transaksi jualan hanya dengan memindai barcode produk langsung dari kamera HP.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#9889;</div>
+                <h3>Layanan Digital Lengkap (PPOB)</h3>
+                <p>Tambah pemasukan warung dengan melayani pembelian Pulsa, Top Up e-wallet, Token Listrik PLN, dan Transfer Bank dalam satu klik.</p>
+            </div>
+        </div>
+
+        <div id="keunggulan" class="highlight-box">
+            <div>
+                <h3 style="color: var(--dark); font-size: 1.3rem; margin-bottom: 0.4rem;">Multi-Akses Pemilik &amp; Karyawan Warung</h3>
+                <p>Karyawan dapat masuk menggunakan akun khusus dari pemilik warung sehingga operasional pergantian jaga tetap aman dan terkontrol.</p>
+            </div>
+            <a href="https://wa.me" target="_blank" class="btn-primary" style="background: var(--primary); color: #fff; box-shadow: none;">Hubungi WhatsApp Kami</a>
+        </div>
+    </section>
+
+    <section id="tampilan" class="gallery-section">
+        <div class="section-title">
+            <h2>Tampilan Aplikasi GIRINATA</h2>
+            <p>Antarmuka bersih, ringan, dan mudah dipahami siapa saja.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="ss-card">
+                <img src="ss1.png" alt="Tampilan Beranda Aplikasi GIRINATA">
+                <p>Halaman Beranda &amp; Kasir</p>
+                <span>Pantau saldo, penjualan hari ini, layanan digital, dan menu warung dalam satu layar.</span>
+            </div>
+            <div class="ss-card">
+                <img src="ss2.png" alt="Tampilan Masuk Aplikasi GIRINATA">
+                <p>Akses Masuk Pemilik &amp; Karyawan</p>
+                <span>Login mudah menggunakan Email atau Nomor HP terdaftar dengan keamanan terjamin.</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="legal-wrapper">
+        <div class="legal-container">
+
+            <div id="privasi" class="legal-card">
+                <h2>Kebijakan Privasi (Privacy Policy)</h2>
+                <p><em>Berlaku efektif mulai: 22 Desember 2026</em></p>
+                <p><strong>PT Girinata Karya Nusantara</strong> ("kami") berkomitmen melindungi privasi pengguna aplikasi <strong>GIRINATA</strong>. Dokumen ini menjelaskan tata cara pengumpulan, penggunaan, dan perlindungan data Anda.</p>
+
+                <h3>1. Data yang Kami Kumpulkan</h3>
+                <ul>
+                    <li><strong>Data Identitas &amp; Akun:</strong> Nama lengkap, nama warung/toko, nomor telepon, dan alamat email saat pendaftaran akun pemilik maupun karyawan.</li>
+                    <li><strong>Data Transaksi Usaha:</strong> Riwayat penjualan, pencatatan kasir, stok barang, catatan hutang, dan transaksi layanan digital yang Anda input di aplikasi.</li>
+                    <li><strong>Data Teknis &amp; Kamera:</strong> Akses kamera untuk fitur pemindaian barcode/QR serta informasi perangkat untuk menjaga keamanan akun.</li>
+                </ul>
+
+                <h3>2. Tujuan Penggunaan Data</h3>
+                <ul>
+                    <li>Menjalankan layanan kasir, pencatatan stok/keuangan warung, dan pemrosesan produk digital.</li>
+                    <li>Mengirimkan notifikasi transaksi serta dukungan layanan pelanggan.</li>
+                    <li>Meningkatkan performa aplikasi dan mencegah penyalahgunaan atau penipuan.</li>
+                </ul>
+
+                <h3>3. Keamanan &amp; Pembagian Data</h3>
+                <p>Kami tidak memperjualbelikan data pribadi pengguna kepada pihak mana pun. Data hanya diteruskan kepada mitra resmi penyedia layanan pembayaran dan operator telekomunikasi sejauh diperlukan untuk memproses transaksi Anda sesuai hukum Republik Indonesia.</p>
+            </div>
+
+            <div id="hapus-akun" class="legal-card">
+                <h2>Permintaan Penghapusan Akun &amp; Data</h2>
+                <p>Pengguna aplikasi <strong>GIRINATA</strong> berhak mengajukan penghapusan akun beserta seluruh data pribadi yang tersimpan di sistem kami kapan saja:</p>
+                <ol>
+                    <li>Kirim email ke <strong>admin@girinata.co.id</strong> dengan subjek: <em>Permintaan Hapus Akun GIRINATA</em>.</li>
+                    <li>Cantumkan <strong>Nama Lengkap</strong>, <strong>Nomor HP terdaftar</strong>, dan <strong>Alamat Email</strong> akun Anda.</li>
+                    <li>Tim kami akan memverifikasi dan menghapus akun serta data terkait secara permanen maksimal dalam <strong>7 hari kerja</strong>.</li>
+                </ol>
+            </div>
+
+            <div id="syarat" class="legal-card">
+                <h2>Syarat &amp; Ketentuan Penggunaan</h2>
+                <ul>
+                    <li>Pengguna wajib mendaftarkan data identitas dan usaha yang valid.</li>
+                    <li>Pemilik warung dan karyawan bertanggung jawab penuh atas kerahasiaan kata sandi serta akses akun masing-masing.</li>
+                    <li>Layanan GIRINATA dilarang digunakan untuk aktivitas ilegal atau transaksi yang melanggar hukum di Indonesia.</li>
+                </ul>
+            </div>
+
+            <div id="kontak" class="legal-card">
+                <h2>Informasi Pengembang &amp; Kontak Resmi</h2>
+                <p>Untuk pertanyaan kemitraan, bantuan teknis, maupun informasi resmi terkait aplikasi GIRINATA, hubungi kami melalui:</p>
+                <div class="contact-grid">
+                    <p><strong>Nama Perusahaan:</strong> PT Girinata Karya Nusantara</p>
+                    <p><strong>Email Resmi:</strong> <a href="mailto:admin@girinata.co.id" style="color: var(--primary);">admin@girinata.co.id</a></p>
+                    <p><strong>Telepon / WhatsApp:</strong> <a href="https://wa.me" target="_blank" style="color: var(--primary);">0878-2428-0736</a></p>
+                    <p><strong>Website Resmi:</strong> https://girinata.co.id</p>
+                    <p><strong>Alamat Kantor Pusat:</strong> Jl. Raya Batang-Batang, Dusun Dik-kodik, Desa Gapura Timur, Kec. Gapura, Kab. Sumenep, Jawa Timur 69472</p>
+                    <p><strong>Alamat Kegiatan Usaha (NIB):</strong> Jl. Husein Sastranegara No. 28, Kel. Jurumudi Baru, Kec. Benda, Kota Tangerang, Banten 15124</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>PT Girinata Karya Nusantara</strong>. Seluruh Hak Cipta Dilindungi Undang-Undang.</p>
+    </footer>
+
+</body>
+</html>
